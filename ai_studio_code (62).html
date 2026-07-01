@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apresentação de Cobertura Audiovisual</title>
+    <!-- Fonte Inter para um visual moderno e minimalista -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #0d0d0d;
+            --card-bg: #161616;
+            --text-color: #f5f5f7;
+            --text-secondary: #86868b;
+            --accent-color: #c5a880; /* Tom dourado sutil/champagne */
+            --accent-hover: #b3966e;
+            --transition-speed: 0.4s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Barra de Navegação Superior */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            z-index: 10;
+        }
+
+        .logo {
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: var(--accent-color);
+        }
+
+        /* Container dos Slides */
+        .slides-container {
+            position: relative;
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .slide {
+            position: absolute;
+            width: 90%;
+            max-width: 1000px;
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            transition: opacity var(--transition-speed) ease, transform var(--transition-speed) ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* Tipografia de Apresentação */
+        .slide-num {
+            font-size: 0.9rem;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: var(--text-color);
+        }
+
+        p.lead {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            font-weight: 300;
+            max-width: 800px;
+        }
+
+        /* Layouts específicos de slides */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-color);
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Ciclo de Tempo do Slide 5 */
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .schedule-block {
+            background: #1c1c1e;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            border: 1px solid #2c2c2e;
+        }
+
+        .schedule-time {
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .schedule-type {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        /* Estrutura do Slide de Portfólio Ativo */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            max-width: 380px; /* Aumentado de 280px para 380px para dar mais amplitude */
+            margin: 0 auto;
+        }
+
+        .portfolio-card {
+            aspect-ratio: 3/4; /* Mantido em proporção vertical 3:4 */
+            max-height: 220px; /* Aumentado de 164px para 220px para que as fotos fiquem visivelmente maiores */
+            background-color: var(--card-bg);
+            border: 1px solid #222;
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* A imagem fica na camada de cima (z-index: 2) */
+        .portfolio-card img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            z-index: 2;
+            background-color: var(--card-bg);
+        }
+
+        /* O texto placeholder fica na camada de baixo (z-index: 1) */
+        .img-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            background-color: #1a1a1a;
+            border: 1px dashed #333;
+            z-index: 1;
+        }
+
+        /* Container do Vídeo Vertical */
+        .video-container {
+            aspect-ratio: 9/16;
+            max-height: 456px; /* Aumentado proporcionalmente para se ajustar ao novo tamanho das fotos */
+            width: auto;
+            background-color: #000;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #222;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto; /* Centraliza horizontalmente na coluna */
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Linha do tempo de fluxo */
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+            position: relative;
+        }
+
+        .timeline-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 13%;
+            position: relative;
+        }
+
+        .step-num {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: var(--card-bg);
+            border: 1px solid var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .step-text {
+            font-size: 0.8rem;
+            color: var(--text-color);
+            font-weight: 500;
+        }
+
+        /* Referências */
+        .ref-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .ref-box {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        .ref-box h3 {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            border-bottom: 1px solid #222;
+            padding-bottom: 10px;
+            color: var(--accent-color);
+        }
+
+        .ref-placeholder {
+            height: 150px;
+            background-color: #1e1e1e;
+            border: 1px dashed #333;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .note {
+            margin-top: 25px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        /* Controles Inferiores */
+        footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            z-index: 10;
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-btn {
+            background-color: var(--card-bg);
+            border: none;
+            color: var(--text-color);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background var(--transition-speed);
+        }
+
+        .nav-btn:hover {
+            background-color: #252525;
+            color: var(--accent-color);
+        }
+
+        .progress-container {
+            flex-grow: 1;
+            margin: 0 40px;
+            background-color: #222;
+            height: 3px;
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--accent-color);
+            width: 10%;
+            transition: width var(--transition-speed) ease;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.6rem; }
+            p.lead { font-size: 1.1rem; }
+            .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 15px; }
+            .schedule-grid { grid-template-columns: 1fr 1fr; }
+            .timeline { flex-direction: column; align-items: flex-start; gap: 15px; }
+            .timeline-step { flex-direction: row; width: 100%; text-align: left; gap: 15px; }
+            .ref-section { grid-template-columns: 1fr; gap: 20px; }
+            .video-container { max-height: 280px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Apresentação Audiovisual</div>
+        <div style="font-size: 0.85rem; color: var(--text-secondary);">Proposta de Projeto</div>
+    </header>
+
+    <div class="slides-container">
+
+        <!-- Slide 1 -->
+        <div class="slide active">
+            <span class="slide-num">01 / 11</span>
+            <p style="color: var(--accent-color); font-weight: 600; margin-bottom: 10px; letter-spacing: 1px;">COBERTURA PREMIUM</p>
+            <h1>Apresentação da Cobertura Audiovisual</h1>
+            <p class="lead" style="margin-bottom: 40px;">Proposta desenvolvida para a captura de momentos e produção cinematográfica do seu evento.</p>
+            <div>
+                <p style="font-size: 1rem; color: var(--text-color); font-weight: 600;">Vicenzo Hoffmann</p>
+                <p style="font-size: 0.9rem; color: var(--text-secondary);">Nome do Evento</p>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide">
+            <span class="slide-num">02 / 11</span>
+            <h2>Objetivo da Cobertura</h2>
+            <p class="lead">
+                Registrar toda a experiência do evento de forma cinematográfica, produzindo conteúdos que fortaleçam a marca do festival, dos artistas e da organização.
+            </p>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide">
+            <span class="slide-num">03 / 11</span>
+            <h2>Quem fará a cobertura</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Captação</h3>
+                    <p style="color: var(--accent-color); font-weight: 600; margin-bottom: 10px;">Vicenzo Hoffmann</p>
+                    <p>Profissional responsável pela direção de imagem e operação das câmeras em campo, assegurando o visual dinâmico e enquadramentos precisos do evento.</p>
+                </div>
+                <div class="card">
+                    <h3>Edição</h3>
+                    <p style="color: var(--accent-color); font-weight: 600; margin-bottom: 10px;">Editor Especializado</p>
+                    <p>Profissional dedicado à montagem de vídeos para redes sociais e eventos, responsável por aplicar ritmo, sonorização de alto impacto e finalização de qualidade.</p>
+                </div>
+            </div>
+            <p class="note">A gravação e direção de captação serão feitas por mim, enquanto a edição fica a cargo de um parceiro especializado, garantindo excelência tanto na gravação quanto no produto final.</p>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="slide">
+            <span class="slide-num">04 / 11</span>
+            <h2>Equipamentos Utilizados</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Câmera Principal</h3>
+                    <p style="font-weight: 600; color: var(--text-color); margin-bottom: 5px;">Sony A6400</p>
+                    <p>Sensor de alta performance e foco ágil, ideal para capturas rápidas e condições de luz dinâmicas.</p>
+                </div>
+                <div class="card">
+                    <h3>Lentes</h3>
+                    <p style="font-weight: 600; color: var(--text-color); margin-bottom: 5px;">Kit com 3 Lentes de Cinema</p>
+                    <p>Conjunto óptico planejado para entregar desfoque de fundo suave e nitidez de nível profissional.</p>
+                </div>
+                <div class="card">
+                    <h3>Estabilização</h3>
+                    <p style="font-weight: 600; color: var(--text-color); margin-bottom: 5px;">Gimbal DJI RS3 Mini</p>
+                    <p>Estabilizador ativo para tomadas em movimento fluidas, sem tremidos indesejados.</p>
+                </div>
+            </div>
+            <p class="note">Todos os equipamentos foram selecionados para garantir estabilidade, qualidade de imagem e um visual puramente cinematográfico.</p>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="slide">
+            <span class="slide-num">05 / 11</span>
+            <h2>Plano de Cobertura (Das 21h às 05h)</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 15px;">Escala estruturada de captação contínua focada na apresentação de cada DJ (1 hora por set):</p>
+            
+            <div class="schedule-grid">
+                <div class="schedule-block">
+                    <div class="schedule-time">Primeiros 15min</div>
+                    <div class="schedule-type">FOTO</div>
+                </div>
+                <div class="schedule-block">
+                    <div class="schedule-time">Próximos 15min</div>
+                    <div class="schedule-type">VÍDEO</div>
+                </div>
+                <div class="schedule-block">
+                    <div class="schedule-time">Próximos 15min</div>
+                    <div class="schedule-type">FOTO</div>
+                </div>
+                <div class="schedule-block">
+                    <div class="schedule-time">Últimos 15min</div>
+                    <div class="schedule-type">VÍDEO</div>
+                </div>
+            </div>
+
+            <div class="grid-3" style="margin-top: 15px;">
+                <div class="card" style="padding: 15px 20px;">
+                    <h3 style="color: var(--accent-color); font-size: 1rem; margin-bottom: 5px;">Antes do Evento</h3>
+                    <p style="font-size: 0.85rem;">Alinhamento final com a produção, definição de cronogramas e prioridades.</p>
+                </div>
+                <div class="card" style="padding: 15px 20px;">
+                    <h3 style="color: var(--accent-color); font-size: 1rem; margin-bottom: 5px;">Durante o Evento</h3>
+                    <p style="font-size: 0.85rem;">DJs, público, interações com patrocinadores, estrutura geral e bastidores.</p>
+                </div>
+                <div class="card" style="padding: 15px 20px;">
+                    <h3 style="color: var(--accent-color); font-size: 1rem; margin-bottom: 5px;">Após o Evento</h3>
+                    <p style="font-size: 0.85rem;">Seleção cuidadosa de mídias, edição, tratamento de cor e entrega.</p>
+                </div>
+            </div>
+            <p class="note" style="margin-top: 15px;">O plano de cobertura será ajustado em conjunto com a organização para atender às prioridades do evento.</p>
+        </div>
+
+        <!-- Slide 6 -->
+        <div class="slide">
+            <span class="slide-num">06 / 11</span>
+            <h2>Referências Visuais</h2>
+            <div class="ref-section">
+                <div class="ref-box">
+                    <h3>Referências de Inspiração</h3>
+                    <div class="ref-placeholder">Estética de Festivais & Pinterest (Inspirações)</div>
+                </div>
+                <div class="ref-box">
+                    <h3>Trabalhos de Referência</h3>
+                    <div class="ref-placeholder">Estética de Imagem & Direção (Exemplos Externos)</div>
+                </div>
+            </div>
+            <p class="note">Separação clara entre o que é inspiração de mercado e a estética de direção pretendida para o seu evento.</p>
+        </div>
+
+        <!-- Slide 7 (Portfólio com Fotos Ampliadas) -->
+        <div class="slide">
+            <span class="slide-num">07 / 11</span>
+            <h2>Trabalhos Realizados</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 15px;">Abaixo, confira as produções autorais de nossa equipe em eventos de música eletrônica:</p>
+            <div class="grid-2">
+                <div>
+                    <p style="font-size: 0.85rem; color: var(--accent-color); font-weight: 600; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px;">Capturas de Foto (Vicenzo Hoffmann)</p>
+                    <div class="portfolio-grid">
+                        <div class="portfolio-card">
+                            <div class="img-placeholder">foto1.jpg</div>
+                            <img src="foto1.jpg" alt="Foto 1">
+                        </div>
+                        <div class="portfolio-card">
+                            <div class="img-placeholder">foto2.jpg</div>
+                            <img src="foto2.jpg" alt="Foto 2">
+                        </div>
+                        <div class="portfolio-card">
+                            <div class="img-placeholder">foto3.jpg</div>
+                            <img src="foto3.jpg" alt="Foto 3">
+                        </div>
+                        <div class="portfolio-card">
+                            <div class="img-placeholder">foto4.jpg</div>
+                            <img src="foto4.jpg" alt="Foto 4">
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <p style="font-size: 0.85rem; color: var(--accent-color); font-weight: 600; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; text-align: center;">Vídeo Vertical (Edição / Reels / TikTok)</p>
+                    <div class="video-container">
+                        <!-- O player lerá o arquivo video.mp4 na mesma pasta do arquivo index.html (Sem capa padrão) -->
+                        <video controls src="video.mp4">
+                            Seu navegador não suporta a execução de vídeos em formato mp4.
+                        </video>
+                    </div>
+                    <p class="note" style="margin-top: 10px; text-align: center;"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8 -->
+        <div class="slide">
+            <span class="slide-num">08 / 11</span>
+            <h2>Fluxo de Trabalho</h2>
+            <p class="lead" style="margin-bottom: 20px;">O processo estruturado do início à entrega do produto final:</p>
+            <div class="timeline">
+                <div class="timeline-step">
+                    <div class="step-num">1</div>
+                    <div class="step-text">Planejamento</div>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-num">2</div>
+                    <div class="step-text">Captação</div>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-num">3</div>
+                    <div class="step-text">Backup</div>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-num">4</div>
+                    <div class="step-text">Seleção</div>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-num">5</div>
+                    <div class="step-text">Edição</div>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-num">6</div>
+                    <div class="step-text">Correção de Cor</div>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-num">7</div>
+                    <div class="step-text">Entrega</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9 -->
+        <div class="slide">
+            <span class="slide-num">09 / 11</span>
+            <h2>Entregas Previstas</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Conteúdo em Vídeo</h3>
+                    <p>• <strong>Aftermovie:</strong> Vídeo principal com a energia do evento.<br>• <strong>Clipes Individuais:</strong> Cortes específicos focados na performance de cada DJ.</p>
+                </div>
+                <div class="card">
+                    <h3>Imagem & Social Media</h3>
+                    <p>• <strong>Fotos Editadas:</strong> Tratamento profissional de cor.<br>• <strong>Social Media:</strong> Formatos verticais rápidos para Reels e TikTok.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10 -->
+        <div class="slide">
+            <span class="slide-num">10 / 11</span>
+            <h2>Prazos de Entrega</h2>
+            <div class="grid-2" style="margin-top: 30px;">
+                <div class="card" style="text-align: center; border-left: none; border-top: 3px solid var(--accent-color);">
+                    <p style="font-size: 0.9rem; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 10px;">Material Fotográfico</p>
+                    <span style="font-size: 3rem; font-weight: 700; color: var(--accent-color);">5</span>
+                    <p style="font-size: 1.1rem; margin-top: 10px;">Dias Úteis</p>
+                </div>
+                <div class="card" style="text-align: center; border-left: none; border-top: 3px solid var(--accent-color);">
+                    <p style="font-size: 0.9rem; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 10px;">Material em Vídeo</p>
+                    <span style="font-size: 3rem; font-weight: 700; color: var(--accent-color);">7</span>
+                    <p style="font-size: 1.1rem; margin-top: 10px;">Dias Úteis</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11 -->
+        <div class="slide">
+            <span class="slide-num">11 / 11</span>
+            <h2>Próximos Passos</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Alinhamentos Iniciais</h3>
+                    <p>• Discussão de perguntas estratégicas.<br>• Preenchimento do formulário dos participantes.<br>• Definição exata do plano de cobertura.</p>
+                </div>
+                <div class="card">
+                    <h3>Comunicação e Referências</h3>
+                    <p>• Coleta de referências visuais do cliente.<br>• Organização do grupo de comunicação no WhatsApp ou canal da comunidade.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="nav-controls">
+            <button class="nav-btn" onclick="mudarSlide(-1)">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+            </button>
+            <button class="nav-btn" onclick="mudarSlide(1)">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
+        </div>
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div style="font-size: 0.85rem; color: var(--text-secondary);">
+            Use as setas do teclado (← / →) para navegar
+        </div>
+    </footer>
+
+    <script>
+        // Lógica de controle de navegação dos slides
+        let currentSlideIdx = 0;
+        const slides = document.querySelectorAll('.slide');
+        const progressBar = document.getElementById('progressBar');
+
+        function mostrarSlide(index) {
+            if (index >= slides.length) currentSlideIdx = 0;
+            else if (index < 0) currentSlideIdx = slides.length - 1;
+            else currentSlideIdx = index;
+
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                if (i === currentSlideIdx) {
+                    slide.classList.add('active');
+                }
+            });
+
+            const porcetagem = ((currentSlideIdx + 1) / slides.length) * 100;
+            progressBar.style.width = porcetagem + '%';
+        }
+
+        function mudarSlide(direcao) {
+            mostrarSlide(currentSlideIdx + direcao);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') mudarSlide(1);
+            if (e.key === 'ArrowLeft') mudarSlide(-1);
+        });
+
+        mostrarSlide(0);
+    </script>
+</body>
+</html>
